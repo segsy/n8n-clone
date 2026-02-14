@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" fill="none">
+  <defs>
+    <linearGradient id="bgDev" x1="0" y1="0" x2="1400" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0615"/>
+      <stop offset="0.55" stop-color="#110A1E"/>
+      <stop offset="1" stop-color="#06040B"/>
+    </linearGradient>
+
+    <radialGradient id="glowDevA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(380 240) rotate(45) scale(540 420)">
+      <stop stop-color="#22C55E" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowDevB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(1080 520) rotate(45) scale(560 440)">
+      <stop stop-color="#7C3AED" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="gridDev" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="rgba(255,255,255,0.07)"/>
+    </pattern>
+
+    <linearGradient id="edgeDev" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#22C55E"/>
+      <stop offset="0.55" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="0.8 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.35 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .title { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 700; fill: rgba(255,255,255,0.92); letter-spacing: -0.2px; }
+      .sub { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 500; fill: rgba(255,255,255,0.60); }
+      .label { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 600; fill: rgba(255,255,255,0.88); }
+      .meta { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 500; fill: rgba(255,255,255,0.55); }
+      .pill { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.10); }
+      .card { fill: rgba(255,255,255,0.04); stroke: rgba(255,255,255,0.10); }
+
+      .edge {
+        stroke: url(#edgeDev);
+        stroke-width: 4;
+        fill: none;
+        opacity: 0.95;
+        stroke-linecap: round;
+        stroke-dasharray: 10 10;
+        animation: dash 2.2s linear infinite;
+      }
+      @keyframes dash { to { stroke-dashoffset: -46; } }
+
+      .pulse { animation: pulse 3s ease-in-out infinite; transform-origin: center; }
+      @keyframes pulse { 0%,100% { opacity: 0.96; } 50% { opacity: 1; } }
+
+      .driftA { animation: driftA 8.5s ease-in-out infinite; }
+      .driftB { animation: driftB 11s ease-in-out infinite; }
+      @keyframes driftA { 0%,100% { transform: translate(0px,0px); } 50% { transform: translate(10px,-6px); } }
+      @keyframes driftB { 0%,100% { transform: translate(0px,0px); } 50% { transform: translate(-12px,8px); } }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" rx="36" fill="url(#bgDev)"/>
+  <rect x="0.5" y="0.5" width="1399" height="859" rx="36" stroke="rgba(255,255,255,0.10)"/>
+  <g class="driftA"><rect width="1400" height="860" rx="36" fill="url(#glowDevA)"/></g>
+  <g class="driftB"><rect width="1400" height="860" rx="36" fill="url(#glowDevB)"/></g>
+
+  <g transform="translate(64 62)">
+    <text class="title" font-size="30">DevOps Automation</text>
+    <text class="sub" font-size="16" x="0" y="28">Deploy → Verify → Monitor → Rollback</text>
+
+    <g transform="translate(0 48)">
+      <rect class="pill" x="0" y="0" rx="14" width="188" height="34"/>
+      <text class="meta" font-size="13" x="14" y="22">Trigger: Git push</text>
+
+      <rect class="pill" x="202" y="0" rx="14" width="188" height="34"/>
+      <text class="meta" font-size="13" x="216" y="22">Env: Production</text>
+
+      <rect class="pill" x="404" y="0" rx="14" width="196" height="34"/>
+      <text class="meta" font-size="13" x="418" y="22">SLA: 99.95%</text>
+    </g>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="56" y="150" width="1288" height="654" rx="28" fill="rgba(0,0,0,0.30)" stroke="rgba(255,255,255,0.10)"/>
+    <rect x="56" y="150" width="1288" height="654" rx="28" fill="url(#gridDev)" opacity="0.35"/>
+  </g>
+
+  <path class="edge" d="M 270 310 C 420 310, 420 260, 570 260"/>
+  <path class="edge" d="M 730 260 C 860 260, 860 260, 990 260"/>
+  <path class="edge" d="M 1150 260 C 1240 260, 1240 360, 1280 440"/>
+  <path class="edge" d="M 990 260 C 860 260, 860 520, 730 520"/>
+  <path class="edge" d="M 570 520 C 420 520, 420 600, 270 600"/>
+
+  <g filter="url(#nodeGlow)" class="pulse">
+    <g transform="translate(140 260)">
+      <rect class="card" width="260" height="110" rx="22"/>
+      <circle cx="42" cy="56" r="16" fill="rgba(96,165,250,0.14)" stroke="rgba(96,165,250,0.55)"/>
+      <path d="M36 56h12" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M42 50v12" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="40">TRIGGER</text>
+      <text class="label" font-size="16" x="76" y="66">GitHub Push</text>
+      <text class="meta" font-size="12" x="76" y="88">main → build</text>
+    </g>
+
+    <g transform="translate(520 205)">
+      <rect class="card" width="280" height="110" rx="22"/>
+      <circle cx="42" cy="56" r="16" fill="rgba(34,197,94,0.14)" stroke="rgba(34,197,94,0.55)"/>
+      <path d="M34 54h16M42 46v18" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="40">ACTION</text>
+      <text class="label" font-size="16" x="76" y="66">Deploy Service</text>
+      <text class="meta" font-size="12" x="76" y="88">Vercel / K8s</text>
+    </g>
+
+    <g transform="translate(940 205)">
+      <rect class="card" width="280" height="110" rx="22"/>
+      <circle cx="42" cy="56" r="16" fill="rgba(124,58,237,0.14)" stroke="rgba(124,58,237,0.55)"/>
+      <path d="M34 58l6-6 6 4 10-12" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="meta" font-size="12" x="76" y="40">CHECK</text>
+      <text class="label" font-size="16" x="76" y="66">Smoke Tests</text>
+      <text class="meta" font-size="12" x="76" y="88">HTTP + Playwright</text>
+    </g>
+
+    <g transform="translate(520 465)">
+      <rect class="card" width="280" height="110" rx="22"/>
+      <circle cx="42" cy="56" r="16" fill="rgba(244,114,182,0.12)" stroke="rgba(244,114,182,0.55)"/>
+      <path d="M34 62c6-10 10-12 16-2 4 7 8 7 16-6" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <text class="meta" font-size="12" x="76" y="40">OBSERVE</text>
+      <text class="label" font-size="16" x="76" y="66">Monitor Metrics</text>
+      <text class="meta" font-size="12" x="76" y="88">Errors • Latency</text>
+    </g>
+
+    <g transform="translate(140 545)">
+      <rect class="card" width="260" height="110" rx="22"/>
+      <circle cx="42" cy="56" r="16" fill="rgba(255,138,38,0.12)" stroke="rgba(255,138,38,0.55)"/>
+      <path d="M50 50c-6-10-20-10-22 2 0 12 16 16 22 6" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <text class="meta" font-size="12" x="76" y="40">FALLBACK</text>
+      <text class="label" font-size="16" x="76" y="66">Rollback</text>
+      <text class="meta" font-size="12" x="76" y="88">Auto on failure</text>
+    </g>
+
+    <g transform="translate(1140 410)">
+      <rect class="card" width="220" height="110" rx="22"/>
+      <circle cx="42" cy="56" r="16" fill="rgba(96,165,250,0.12)" stroke="rgba(96,165,250,0.55)"/>
+      <path d="M34 52h16M34 60h12" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="40">NOTIFY</text>
+      <text class="label" font-size="16" x="76" y="66">Pager / Slack</text>
+      <text class="meta" font-size="12" x="76" y="88">On-call</text>
+    </g>
+  </g>
+
+  <text x="64" y="828" class="meta" font-size="12">Flowwhip • Workflow Preview</text>
+</svg>

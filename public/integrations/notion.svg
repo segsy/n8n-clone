@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <title>Notion</title>
+  <path d="M24 18h38l10 10v50H24V18z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M62 18v14h14" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M34 68V34l28 34V34" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

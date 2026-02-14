@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" fill="none">
+  <defs>
+    <linearGradient id="bgSales" x1="0" y1="0" x2="1400" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0615"/>
+      <stop offset="0.55" stop-color="#120A1F"/>
+      <stop offset="1" stop-color="#06040B"/>
+    </linearGradient>
+
+    <radialGradient id="glowPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(420 240) rotate(45) scale(520 420)">
+      <stop stop-color="#7C3AED" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowOrange" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(1020 520) rotate(45) scale(520 420)">
+      <stop stop-color="#FF8A26" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FF8A26" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="rgba(255,255,255,0.07)"/>
+    </pattern>
+
+    <linearGradient id="edgeGrad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1 0 0 0 0
+                0 0.8 0 0 0
+                0 0 1 0 0
+                0 0 0 0.35 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .title { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 700; fill: rgba(255,255,255,0.92); letter-spacing: -0.2px; }
+      .sub { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 500; fill: rgba(255,255,255,0.60); }
+      .label { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 600; fill: rgba(255,255,255,0.88); }
+      .meta { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; font-weight: 500; fill: rgba(255,255,255,0.55); }
+      .pill { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.10); }
+      .card { fill: rgba(255,255,255,0.04); stroke: rgba(255,255,255,0.10); }
+
+      /* n8n-style edge flow */
+      .edge {
+        stroke: url(#edgeGrad);
+        stroke-width: 4;
+        fill: none;
+        opacity: 0.95;
+        stroke-linecap: round;
+        stroke-dasharray: 10 10;
+        animation: dash 2.4s linear infinite;
+      }
+      @keyframes dash { to { stroke-dashoffset: -40; } }
+
+      /* subtle node pulse */
+      .pulse { animation: pulse 3.2s ease-in-out infinite; transform-origin: center; }
+      @keyframes pulse {
+        0%,100% { opacity: 0.96; }
+        50% { opacity: 1; }
+      }
+
+      /* drifting ambience */
+      .driftA { animation: driftA 8s ease-in-out infinite; }
+      .driftB { animation: driftB 10s ease-in-out infinite; }
+      @keyframes driftA { 0%,100% { transform: translate(0px,0px); } 50% { transform: translate(10px,-6px); } }
+      @keyframes driftB { 0%,100% { transform: translate(0px,0px); } 50% { transform: translate(-12px,8px); } }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" rx="36" fill="url(#bgSales)"/>
+  <rect x="0.5" y="0.5" width="1399" height="859" rx="36" stroke="rgba(255,255,255,0.10)"/>
+
+  <g class="driftA">
+    <rect width="1400" height="860" rx="36" fill="url(#glowPurple)"/>
+  </g>
+  <g class="driftB">
+    <rect width="1400" height="860" rx="36" fill="url(#glowOrange)"/>
+  </g>
+
+  <g transform="translate(64 62)">
+    <text class="title" font-size="30">Sales Lead Automation</text>
+    <text class="sub" font-size="16" x="0" y="28">Capture → Enrich → Score → Route → Notify</text>
+
+    <g transform="translate(0 48)">
+      <rect class="pill" x="0" y="0" rx="14" width="172" height="34"/>
+      <text class="meta" font-size="13" x="14" y="22">Trigger: Webhook</text>
+
+      <rect class="pill" x="186" y="0" rx="14" width="168" height="34"/>
+      <text class="meta" font-size="13" x="200" y="22">Runs: 1.2k/mo</text>
+
+      <rect class="pill" x="368" y="0" rx="14" width="180" height="34"/>
+      <text class="meta" font-size="13" x="382" y="22">Success: 98.7%</text>
+    </g>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="56" y="150" width="1288" height="654" rx="28" fill="rgba(0,0,0,0.30)" stroke="rgba(255,255,255,0.10)"/>
+    <rect x="56" y="150" width="1288" height="654" rx="28" fill="url(#grid)" opacity="0.35"/>
+  </g>
+
+  <!-- edges -->
+  <path class="edge" d="M 290 380 C 420 380, 420 260, 550 260"/>
+  <path class="edge" d="M 690 260 C 820 260, 820 260, 950 260"/>
+  <path class="edge" d="M 1090 260 C 1180 260, 1180 390, 1260 390"/>
+  <path class="edge" d="M 950 260 C 820 260, 820 520, 690 520"/>
+  <path class="edge" d="M 550 520 C 420 520, 420 640, 290 640"/>
+
+  <!-- nodes -->
+  <g filter="url(#nodeGlow)" class="pulse">
+    <g transform="translate(160 330)">
+      <rect class="card" width="260" height="100" rx="22"/>
+      <circle cx="42" cy="50" r="16" fill="rgba(96,165,250,0.18)" stroke="rgba(96,165,250,0.55)"/>
+      <path d="M36 50h12" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M42 44v12" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="38">TRIGGER</text>
+      <text class="label" font-size="16" x="76" y="62">New Lead (Form)</text>
+      <text class="meta" font-size="12" x="76" y="82">Typeform / Webhook</text>
+    </g>
+
+    <g transform="translate(520 210)">
+      <rect class="card" width="260" height="100" rx="22"/>
+      <circle cx="42" cy="50" r="16" fill="rgba(124,58,237,0.18)" stroke="rgba(124,58,237,0.55)"/>
+      <path d="M36 54c8-10 16-10 24 0" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M36 46c8-10 16-10 24 0" stroke="rgba(255,255,255,0.60)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="38">ACTION</text>
+      <text class="label" font-size="16" x="76" y="62">Enrich Contact</text>
+      <text class="meta" font-size="12" x="76" y="82">Clearbit / Lookup</text>
+    </g>
+
+    <g transform="translate(880 210)">
+      <rect class="card" width="260" height="100" rx="22"/>
+      <circle cx="42" cy="50" r="16" fill="rgba(244,114,182,0.18)" stroke="rgba(244,114,182,0.55)"/>
+      <path d="M34 58l6-6 6 4 10-12" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="meta" font-size="12" x="76" y="38">LOGIC</text>
+      <text class="label" font-size="16" x="76" y="62">Score Lead</text>
+      <text class="meta" font-size="12" x="76" y="82">Rules + Signals</text>
+    </g>
+
+    <g transform="translate(1140 340)">
+      <rect class="card" width="220" height="100" rx="22"/>
+      <circle cx="42" cy="50" r="16" fill="rgba(34,197,94,0.16)" stroke="rgba(34,197,94,0.55)"/>
+      <path d="M34 46h16M34 54h10" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="38">ROUTE</text>
+      <text class="label" font-size="16" x="76" y="62">Assign Owner</text>
+      <text class="meta" font-size="12" x="76" y="82">Round-robin</text>
+    </g>
+
+    <g transform="translate(520 470)">
+      <rect class="card" width="260" height="100" rx="22"/>
+      <circle cx="42" cy="50" r="16" fill="rgba(96,165,250,0.14)" stroke="rgba(96,165,250,0.45)"/>
+      <path d="M34 46h16M34 54h16" stroke="rgba(255,255,255,0.80)" stroke-width="2" stroke-linecap="round"/>
+      <text class="meta" font-size="12" x="76" y="38">NOTIFY</text>
+      <text class="label" font-size="16" x="76" y="62">Slack Alert</text>
+      <text class="meta" font-size="12" x="76" y="82">#new-leads</text>
+    </g>
+
+    <g transform="translate(160 590)">
+      <rect class="card" width="260" height="100" rx="22"/>
+      <circle cx="42" cy="50" r="16" fill="rgba(255,138,38,0.14)" stroke="rgba(255,138,38,0.55)"/>
+      <path d="M34 44h16v18H34z" stroke="rgba(255,255,255,0.80)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <text class="meta" font-size="12" x="76" y="38">OUTPUT</text>
+      <text class="label" font-size="16" x="76" y="62">Upsert CRM</text>
+      <text class="meta" font-size="12" x="76" y="82">HubSpot / Salesforce</text>
+    </g>
+  </g>
+
+  <text x="64" y="828" class="meta" font-size="12">Flowwhip • Workflow Preview</text>
+</svg>

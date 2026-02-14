@@ -1,0 +1,7 @@
+// src/auth/auth-client.ts
+import { createAuthClient } from "better-auth/react";
+
+export const authClient = createAuthClient({
+  // baseURL is optional if same domain
+  // baseURL: process.env.NEXT_PUBLIC_APP_URL,
+});

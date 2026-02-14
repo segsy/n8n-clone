@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <title>OpenAI</title>
+  <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 16c12 0 20 7 20 17 0 8-5 13-12 16"/>
+    <path d="M68 33c10 5 15 16 10 26-4 9-12 11-21 10"/>
+    <path d="M78 56c0 12-7 20-17 20-8 0-13-5-16-12"/>
+    <path d="M63 76c-5 10-16 15-26 10-9-4-11-12-10-21"/>
+    <path d="M40 80c-12 0-20-7-20-17 0-8 5-13 12-16"/>
+    <path d="M20 40c5-10 16-15 26-10 9 4 11 12 10 21"/>
+  </g>
+</svg>

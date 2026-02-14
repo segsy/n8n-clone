@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": true,
+  "tsx": true,
+  "aliasColor": true,
+  "aliasComponents": true,
+  "baseColor": "slate",
+  "prefix": "",
+  "paths": {
+    "utils": "./src/lib/utils",
+    "components": "./components/ui",
+    "hooks": "./src/hooks"
+  }
+}
